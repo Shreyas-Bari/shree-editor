@@ -19,8 +19,8 @@ Inspired by [Build Your Own Text Editor (Kilo)](https://viewsourcecode.org/snapt
 | Milestone | Description | Status |
 |-----------|-------------|--------|
 | 1 | Raw Mode | ✅ Complete |
-| 2 | Screen Painting | ✅ Complete |
-| 3 | Cursor Movement | 🔜 Next |
+| 2 | Screen Painting | 🔜 Next |
+| 3 | Cursor Movement | ⬜ Planned |
 | 4 | Text Buffer | ⬜ Planned |
 | 5 | File I/O | ⬜ Planned |
 
