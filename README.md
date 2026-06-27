@@ -1,29 +1,84 @@
-# kilo-editor
+# shree-editor
 
-A lightweight, terminal-based text editor built from scratch in C,
-inspired by the [Kilo](https://viewsourcecode.org/snaptoken/kilo/) tutorial.
-Built as a personal learning project to understand systems programming,
-terminal I/O, and memory management.
+A terminal text editor built from scratch in C — one milestone at a time.
 
-## Build & Run
+---
 
-```bash
+## About
+
+**shree-editor** is a fully functional terminal text editor implemented from first principles in C.
+
+The goal isn't just to produce a working editor — it's to deeply understand how text editors work internally. Every feature is studied, documented, and committed as its own milestone, making this repository both a working project and a long-term reference.
+
+Inspired by [Build Your Own Text Editor (Kilo)](https://viewsourcecode.org/snaptoken/kilo/) by Salvatore Sanfilippo, though every milestone here is rewritten independently with expanded notes, diagrams, and design commentary.
+
+---
+
+## Status
+
+| Milestone | Description | Status |
+|-----------|-------------|--------|
+| 1 | Raw Mode | ✅ Complete |
+| 2 | Screen Painting | ✅ Complete |
+| 3 | Cursor Movement | 🔜 Next |
+| 4 | Text Buffer | ⬜ Planned |
+| 5 | File I/O | ⬜ Planned |
+
+---
+
+## Features
+
+**Implemented**
+- Raw terminal mode with full flag clearing
+- Non-blocking keyboard input (`VMIN=0` / `VTIME=1`)
+- Proper terminal restoration on exit via `atexit()`
+- Error handling with `errno`
+- Screen rendering with VT100 escape sequences
+- Custom append buffer (`abuf`) for flicker-free drawing
+- Terminal dimension detection via `ioctl(TIOCGWINSZ)`
+
+**Planned**
+- Cursor movement
+- Text buffer (array-of-rows, with potential Gap Buffer upgrade)
+- File open / save
+- Status bar
+- Incremental search
+- Syntax highlighting
+
+---
+
+## Building
+
+```sh
+git clone https://github.com/Shreyas-Bari/shree-editor.git
+cd shree-editor
 make
 ./editor
 ```
 
-## Requirements
+---
 
-- Linux / Ubuntu (or WSL on Windows)
-- GCC
+## Project Structure
 
-## Milestone Log
+```
+shree-editor/
+├── .gitignore
+├── Makefile
+├── README.md
+└── main.c
+```
 
-### Milestone 1 — Raw Mode & Input Processing
-- Disabled terminal echo and canonical mode via `termios.h`
-- Cleared `ISIG`, `IEXTEN`, `OPOST` and legacy input flags for complete raw mode
-- Set `VMIN=0`, `VTIME=1` for non-blocking reads with a 100ms timeout
-- Registered terminal state restore via `atexit()` — terminal never left broken on exit
-- Keypress debug display shows raw bytes (arrow keys reveal their 3-byte escape sequences)
+---
 
-### Milestone 2 — Screen Painting *(in progress)*
+## Tech Stack
+
+- **Language:** C
+- **Compiler:** GCC
+- **APIs:** POSIX, `termios.h`, `ioctl`
+- **Environment:** WSL Ubuntu / Linux Terminal
+
+---
+
+## License
+
+MIT
